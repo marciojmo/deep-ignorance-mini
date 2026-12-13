@@ -46,12 +46,14 @@ Click the **Open in Colab** badge above and run the cells in order, or do it by 
 1. Runtime → Change runtime type → **T4 GPU**.
 2. Setup:
    ```python
-   from google.colab import drive; drive.mount('/content/drive')
    !git clone https://github.com/marciojmo/deep-ignorance-mini
    %cd deep-ignorance-mini
    !pip install -q -r requirements.txt
-   OUT = "/content/drive/MyDrive/deep-ignorance-mini"   # survives disconnects
+   OUT = "/content/runs"   # local to the Colab machine; lost if it disconnects
    ```
+   Google Drive is optional. Mounting it makes runs survive disconnects, but Colab
+   asks for access to the whole Drive, so consider a separate Google account
+   (set `USE_DRIVE = True` in the notebook).
 3. Run the stages one at a time (each resumes or skips what's already done):
    ```python
    !python experiment.py data   --preset smoke --out {OUT}
@@ -63,11 +65,12 @@ Click the **Open in Colab** badge above and run the cells in order, or do it by 
 
 `smoke` checks that everything works (~20–30 min). Then repeat with `--preset small`
 for the real run (roughly 30–60 min data, 1.5–2.5 h per model, ~1 h eval and
-tamper). Training checkpoints to Drive every 1,000 steps, so a disconnect only
-costs a few minutes: just rerun the same cell. If one session isn't enough,
-train one model per session with `--model unfiltered` and `--model filtered`.
+tamper). Without Drive, the whole `small` run must finish in one session, so
+keep the tab open. With Drive, training checkpoints every 1,000 steps and a
+disconnect only costs a few minutes: just rerun the same cell.
 
-When done, copy `results/` from Drive into the repo. Never commit the data files.
+When done, download the results zip (last notebook cell) and copy it into the
+repo. Never commit the data files.
 
 ## Limitations
 - Tiny models (~30M params) on ~200M tokens, while the paper used 6.9B on 500B+.
