@@ -1,0 +1,6 @@
+transformers>=4.44
+datasets>=2.20
+scikit-learn
+matplotlib
+pandas
+numpy
